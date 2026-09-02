@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --civic-bg: #0a0e1a;
+  --civic-surface: #111827;
+  --civic-card: #1a2235;
+  --civic-border: #1e2d45;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background: var(--civic-bg);
+  color: #e2e8f0;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* MapLibre overrides */
+.maplibregl-map { font-family: 'Inter', sans-serif; }
+.maplibregl-popup-content {
+  background: #1a2235;
+  border: 1px solid #1e2d45;
+  border-radius: 8px;
+  color: #e2e8f0;
+  padding: 12px 16px;
+  font-size: 13px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+.maplibregl-popup-tip { border-top-color: #1a2235 !important; }
+.maplibregl-ctrl-group { background: #1a2235 !important; border: 1px solid #1e2d45 !important; }
+.maplibregl-ctrl-group button { background: #1a2235 !important; color: #94a3b8 !important; }
+.maplibregl-ctrl-group button:hover { background: #111827 !important; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #1e2d45; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #3b82f6; }
+
+/* Animations */
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+.pulse-ring::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  animation: pulse-ring 2s ease-out infinite;
+  border: 2px solid currentColor;
+}
