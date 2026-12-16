@@ -5,12 +5,12 @@ from uuid import UUID
 
 
 class ComplaintCreate(BaseModel):
-    original_text: str = Field(..., min_length=5)
-    location_name: Optional[str] = None
-    latitude: Optional[float] = None
-    longitude: Optional[float] = None
-    submitter_name: Optional[str] = None
-    language: Optional[str] = None
+    original_text: str = Field(..., min_length=5, max_length=5000)
+    location_name: Optional[str] = Field(None, max_length=255)
+    latitude: Optional[float] = Field(None, ge=-90.0, le=90.0)
+    longitude: Optional[float] = Field(None, ge=-180.0, le=180.0)
+    submitter_name: Optional[str] = Field(None, max_length=150)
+    language: Optional[str] = Field(None, max_length=16)
 
 
 class ComplaintOut(BaseModel):

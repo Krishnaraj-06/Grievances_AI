@@ -45,15 +45,15 @@ async def _openai_embed(text: str) -> List[float]:
     import openai
     client = openai.AsyncOpenAI(api_key=settings.OPENAI_API_KEY)
     resp = await client.embeddings.create(model="text-embedding-3-small", input=text[:8000])
-    vec = np.array(resp.data[0].embedding, dtype=np.float32)
+    vec = np.array(resp.data[0].embedding[:384], dtype=np.float32)
     vec = vec / (np.linalg.norm(vec) + 1e-9)
-    # Resize to 384 for pgvector consistency
-    from sklearn.decomposition import PCA
-    return vec[:384].tolist()
+    return vec.tolist()
 
 
 def cosine_similarity(a: List[float], b: List[float]) -> float:
-    va, vb = np.array(a), np.array(b)
+    if not a or not b or len(a) != len(b):
+        return 0.0
+    va, vb = np.array(a, dtype=np.float32), np.array(b, dtype=np.float32)
     denom = np.linalg.norm(va) * np.linalg.norm(vb)
     if denom < 1e-9:
         return 0.0
