@@ -1,7 +1,9 @@
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 from functools import lru_cache
 
+
 class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
     DATABASE_URL: str = "postgresql+asyncpg://civicpulse:civicpulse123@db:5432/civicpulse"
     SYNC_DATABASE_URL: str = "postgresql://civicpulse:civicpulse123@db:5432/civicpulse"
     OPENAI_API_KEY: str = ""
@@ -16,9 +18,6 @@ class Settings(BaseSettings):
     CORS_ORIGINS: str = "http://localhost:3001"
     APP_ENV: str = "development"
 
-    class Config:
-        env_file = ".env"
-        extra = "ignore"
 
 @lru_cache
 def get_settings() -> Settings:

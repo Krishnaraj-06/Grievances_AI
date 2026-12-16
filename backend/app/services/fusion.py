@@ -195,7 +195,7 @@ def compute_fusion(c1: ComplaintSignal, c2: ComplaintSignal) -> FusionResult:
         category_score=round(cat, 4),
         temporal_score=round(temp, 4),
         entity_score=round(ent, 4),
-        spatial_distance_m=round(dist_m, 1) if dist_m else None,
+        spatial_distance_m=round(dist_m, 1) if dist_m is not None else None,
         warnings=warnings,
         level=level,
     )
