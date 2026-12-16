@@ -32,8 +32,10 @@ export default function CivicMap({ hotspots, complaints = [], selectedIssueId, o
             attribution: '© OpenStreetMap contributors',
           },
         },
-        layers: [{ id: 'osm', type: 'raster', source: 'osm-tiles', paint: { 'raster-opacity': 0.25 } }],
-        background: { type: 'background', paint: { 'background-color': '#0a0e1a' } } as any,
+        layers: [
+          { id: 'background', type: 'background', paint: { 'background-color': '#0a0e1a' } },
+          { id: 'osm', type: 'raster', source: 'osm-tiles', paint: { 'raster-opacity': 0.25 } },
+        ],
       },
       center: center || [73.8567, 18.5204],  // Pune, Maharashtra
       zoom: 11,
